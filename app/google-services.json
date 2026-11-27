@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "316393898222",
+    "project_id": "customer-records-b56dd",
+    "storage_bucket": "customer-records-b56dd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:316393898222:android:3ed4e31dbaab291643f3ff",
+        "android_client_info": {
+          "package_name": "com.example.customerrecords"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDHKdQkDwo_gfnF-aagtisIY7lsS0IUc5g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

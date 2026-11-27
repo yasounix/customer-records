@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: caller is signed in
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper: caller's user document exists and role is admin or staff
+    function isAuthorized() {
+      return isAuthenticated()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && (getUserRole() == 'admin' || getUserRole() == 'staff');
+    }
+
+    // Helper: caller's user document role is admin
+    function isAdmin() {
+      return isAuthenticated()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && getUserRole() == 'admin';
+    }
+
+    // Helper: read the caller's role from their user document
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    // Users collection: users manage their own profile; admins manage all
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow update: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Customers collection: any authenticated user can read;
+    // only authorized staff/admin can create, update, or delete
+    match /customers/{customerId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthorized();
+      allow update: if isAuthorized();
+      allow delete: if isAuthorized();
+    }
+  }
+}
